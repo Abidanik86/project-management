@@ -108,6 +108,7 @@ export default function AppLayout() {
                   variant="drawer"
                   collapsed={false}
                   onToggle={() => setMobileNavOpen(false)}
+                  onNavigate={() => setMobileNavOpen(false)}
                   onCreateProject={() => {
                     setMobileNavOpen(false)
                     openProjectModal()

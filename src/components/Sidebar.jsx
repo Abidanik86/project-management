@@ -31,6 +31,7 @@ export default function Sidebar({
   collapsed,
   onToggle,
   onCreateProject,
+  onNavigate,
   variant = 'desktop',
 }) {
   const { projects, activeProjectId, setActiveProjectId } = useBoard()
@@ -100,6 +101,9 @@ export default function Sidebar({
                   <NavLink
                     to={item.to}
                     title={collapsed ? item.label : undefined}
+                    // The drawer must close on tap even when the link points
+                    // at the page you are already on.
+                    onClick={() => onNavigate?.()}
                     className={`group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${
                       active
                         ? 'bg-brand/12 text-brand'
