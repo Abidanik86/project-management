@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Navigate, useLocation } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Eye, EyeOff, Lock, User, Sparkles, ShieldCheck } from 'lucide-react'
+import { Eye, EyeOff, Lock, User, Sparkles } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 
 export default function LoginPage() {
@@ -162,7 +162,6 @@ export default function LoginPage() {
                 />
                 Remember me
               </label>
-              <span className="text-xs text-app-faint">Default account</span>
             </div>
 
             {error && (
@@ -189,15 +188,6 @@ export default function LoginPage() {
               )}
             </button>
           </form>
-
-          <div className="mt-5 flex items-center gap-3 rounded-xl border border-app-border bg-app-elevated/60 px-3.5 py-3">
-            <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-500" />
-            <p className="text-xs leading-relaxed text-app-muted">
-              Default account — username <b className="text-app-text">admin</b>, password{' '}
-              <b className="text-app-text">1234</b>. Change it from your profile after
-              signing in.
-            </p>
-          </div>
         </div>
 
         <p className="mt-6 text-center text-xs text-app-faint">

@@ -14,6 +14,7 @@ import { useTheme } from '../context/ThemeContext'
 import { useAuth } from '../context/AuthContext'
 import { useToast } from '../context/ToastContext'
 import { useUI } from '../context/UIContext'
+import { useBoard } from '../context/BoardContext'
 
 function Row({ icon: Icon, title, description, children }) {
   return (
