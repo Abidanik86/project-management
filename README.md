@@ -18,9 +18,7 @@ npm run dev
 
 Then open <http://localhost:5173>.
 
-**Demo account** — username `admin`, password `1234`.
-
-Other seeded accounts (same password `1234`): `rahim`, `karim`, `nusrat`, `tanvir`.
+**Default account** — username `admin`, password `1234`.
 
 ### Other scripts
 
@@ -126,7 +124,7 @@ src/
 │   ├── constants.js         # statuses, priorities, roles, limits
 │   ├── format.js            # dates, initials, percentages
 │   ├── imageDb.js           # IndexedDB blob store
-│   ├── seed.js              # demo dataset
+│   ├── seed.js              # bootstrap account + seed versioning
 │   └── storage.js           # localStorage helpers
 ├── App.jsx
 ├── index.css
@@ -142,9 +140,15 @@ src/
 - **Images** (avatars and attachments) are stored as blobs in **IndexedDB**
   (`projectflow-media`), so large binaries never bloat `localStorage`. Object
   URLs are cached and revoked as needed.
-- The first run seeds a realistic demo workspace: 5 members, 3 projects,
-  19 issues, comments and an activity feed.
-- **Settings → Data → Reset demo workspace** restores the original seed data.
+- **The workspace starts empty.** A fresh install contains exactly one account
+  — the bootstrap administrator — and no projects, issues, comments or activity.
+  Everything else is created by the user from the UI.
+- `SEED_VERSION` in [constants.js](src/utils/constants.js) is bumped whenever
+  the bootstrap data changes. On startup the app compares it against the stored
+  value and, if they differ, discards the old seeded content (keeping your
+  theme and session) so browsers never keep stale demo data.
+- **Settings → Data → Clear workspace data** removes every project, issue,
+  comment and activity entry while keeping accounts.
 
 > The default admin account exists for demonstration only. Real authentication,
 > secure password storage and multi-device access need a backend (e.g. FastAPI

@@ -27,17 +27,30 @@ const NAV_ITEMS = [
   { to: '/settings', label: 'Settings', icon: Settings },
 ]
 
-export default function Sidebar({ collapsed, onToggle, onCreateProject }) {
+export default function Sidebar({
+  collapsed,
+  onToggle,
+  onCreateProject,
+  variant = 'desktop',
+}) {
   const { projects, activeProjectId, setActiveProjectId } = useBoard()
   const { currentUser } = useAuth()
   const location = useLocation()
+
+  // The drawer copy must always be visible, so it drops the responsive
+  // `hidden md:flex` classes the desktop rail relies on.
+  const isDrawer = variant === 'drawer'
 
   return (
     <motion.aside
       animate={{ width: collapsed ? 76 : 256 }}
       initial={false}
       transition={{ type: 'spring', stiffness: 320, damping: 34 }}
-      className="relative z-20 hidden shrink-0 border-r border-app-border bg-app-sidebar md:flex md:flex-col"
+      className={`relative z-20 shrink-0 border-r border-app-border bg-app-sidebar ${
+        isDrawer
+          ? 'flex h-full flex-col'
+          : 'hidden md:flex md:flex-col'
+      }`}
     >
       <div className="flex h-full flex-col">
         {/* Brand */}

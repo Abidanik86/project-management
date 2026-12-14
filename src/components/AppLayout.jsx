@@ -105,6 +105,7 @@ export default function AppLayout() {
               </button>
               <div className="h-full w-64">
                 <Sidebar
+                  variant="drawer"
                   collapsed={false}
                   onToggle={() => setMobileNavOpen(false)}
                   onCreateProject={() => {
